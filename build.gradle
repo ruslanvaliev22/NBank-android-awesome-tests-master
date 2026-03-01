@@ -1,0 +1,31 @@
+plugins {
+    id 'java'
+}
+
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_11
+    targetCompatibility = JavaVersion.VERSION_11
+}
+
+group = 'nbank-android-awesome-tests'
+version = '1.0.0'
+
+repositories {
+    mavenCentral()
+}
+
+def junitVersion = "5.8.2",
+        restAssuredVersion = "5.4.0",
+        allureVersion = "2.19.0"
+
+dependencies {
+    testImplementation "org.junit.jupiter:junit-jupiter:$junitVersion"
+    testImplementation "io.qameta.allure:allure-junit5:$allureVersion"
+    testImplementation "io.rest-assured:rest-assured:$restAssuredVersion"
+}
+
+test {
+    useJUnitPlatform()
+}
+

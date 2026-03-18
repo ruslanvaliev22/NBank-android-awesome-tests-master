@@ -17,12 +17,21 @@ repositories {
 
 def junitVersion = "5.8.2",
         restAssuredVersion = "5.4.0",
-        allureVersion = "2.19.0"
+        allureVersion = "2.19.0",
+        selenideVersion = "6.13.0",
+        appiumVersion = "8.3.0",
+        lombokVersion = "1.18.32"
 
 dependencies {
     testImplementation "org.junit.jupiter:junit-jupiter:$junitVersion"
     testImplementation "io.qameta.allure:allure-junit5:$allureVersion"
+    testImplementation "io.qameta.allure:allure-selenide:$allureVersion"
     testImplementation "io.rest-assured:rest-assured:$restAssuredVersion"
+    implementation "com.codeborne:selenide:$selenideVersion"
+    implementation "io.appium:java-client:$appiumVersion"
+    implementation "com.google.code.findbugs:jsr305:3.0.2"
+    testAnnotationProcessor "org.projectlombok:lombok:$lombokVersion"
+    testCompileOnly "org.projectlombok:lombok:$lombokVersion"
 }
 
 test {
